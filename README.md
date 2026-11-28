@@ -16,7 +16,7 @@ If this repo helped you, please consider giving it a ⭐. It helps me showcase m
 | Conditional aggregation  | SUM(CASE WHEN retention = TRUE THEN 1 ELSE 0 END)  | COUNT(*) **FILTER** (WHERE retention = TRUE)  | =**COUNTIF**(A:A, TRUE)  |
 | Conditional Logic  | **CASE** WHEN A>5 THEN 'High' ELSE 'Low' END  |   | =**IF**(A2>5, "High", "Low")  |
 | Find values missing from another table (**anti-join**\*)  | **WHERE NOT EXISTS** (SELECT 1 FROM table_2 WHERE table_1.id = table_2.id) |   | Manual filtering  |
-| Find duplicates (**self-join** → side-by-side view, table stacked horizontally) | FROM customers c1 <br> JOIN customers c2 <br> ON c1.email=c2.email AND c1.id>c2.id | FROM customers c1 <br> WHERE EXISTS <br> (SELECT 1 FROM customers c2 WHERE c1.email=c2.email AND c1.id>c2.id) | Conditional Formatting → <br> Highlight Cells Rules → <br> Duplicate Values |
+| Find duplicates (**self-join** → side-by-side view, horizontal stacking) | FROM customers c1 <br> JOIN customers c2 <br> ON c1.email=c2.email AND c1.id>c2.id | FROM customers c1 <br> WHERE EXISTS <br> (SELECT 1 FROM customers c2 WHERE c1.email=c2.email AND c1.id>c2.id) | Conditional Formatting → <br> Highlight Cells Rules → <br> Duplicate Values |
 | [Look up across tables](#-a-special-note-on-excel-lookup-and-sql-join)  | JOIN (or subquery) [⚠️ Common trap](#quick-help-for-join-fanout)  |   | XLOOKUP/VLOOKUP  |
 | Latest record - <br> Subquery | **WHERE** (id, date) **IN** <br> (SELECT id, MAX(date) FROM orders GROUP BY id) |  | Helper table → lookup |
 | **DATE & TIME** |  |  |  |
